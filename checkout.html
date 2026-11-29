@@ -375,6 +375,13 @@ if (!hasBox) {
 
     status.textContent =
       `Your order has been received! Order ID: ${result.order_id}. Payment is pending verification.`;
+    cart = [];
+localStorage.removeItem("cosyCravingCart");
+
+const countElement = document.getElementById("cart-count");
+if (countElement) {
+  countElement.textContent = "0";
+}
 
   } catch {
     status.textContent = "Network error. Please try again.";
